@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="origin">
 <title>Gokul Vanan | Developer, UI/UX Designer & Creative Portfolio</title>
 <meta name="description" content="Explore Gokul Vanan’s personal portfolio featuring technical projects, UI/UX designs, creative video editing, certificates, and professional skills.">
 <meta property="og:title" content="Gokul Vanan | Developer, UI/UX Designer & Creative Portfolio">
@@ -40,7 +41,7 @@ nav a:hover{color:var(--tx)}
 nav a.on{color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,transparent)}
 .ib{width:44px;height:44px;padding:0;justify-content:center}
 #burger{display:none}
-@media(max-width:860px){#burger{display:inline-flex}.rsm{display:none}
+@media(max-width:960px){#burger{display:inline-flex}.rsm{display:none}
 nav{position:fixed;top:calc(64px + env(safe-area-inset-top,0px));left:12px;right:12px;flex-direction:column;padding:10px;border-radius:16px;background:var(--bg);border:1px solid var(--line);opacity:0;pointer-events:none;transform:translateY(-8px);transition:.25s}
 nav.open{opacity:1;pointer-events:auto;transform:none}nav a{padding:14px}}
 #home{min-height:100svh;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding-top:110px}
@@ -59,8 +60,8 @@ h1{font-size:clamp(40px,8vw,76px);letter-spacing:-.02em}
 .pf img{width:100%;height:100%;object-fit:cover;display:block}
 .chip{position:absolute;padding:6px 12px;border-radius:999px;font:600 13px Sora,sans-serif;animation:fl 5s ease-in-out infinite}
 @keyframes fl{50%{transform:translateY(-10px)}}
-@media(max-width:860px){#hero{grid-template-columns:1fr;text-align:left}.frame{order:-1}}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+@media(max-width:860px){#home{grid-template-columns:1fr;text-align:left;gap:22px}.frame{order:-1}}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
 .info{padding:18px}.info small{color:var(--mut);display:block}.info b{font-family:Sora,sans-serif}
 .about-t p{max-width:68ch;color:var(--mut);margin:0 0 14px}
 .tl{border-left:2px solid var(--line);margin:30px 0 0 6px;padding-left:22px;display:grid;gap:18px}
@@ -176,6 +177,38 @@ html.pg.jny main section.cur{transition-delay:1.9s}
 html.pg #loc{display:block}
 @media(max-width:700px){#loc{display:none!important}}
 html.pg.scn main section.cur{opacity:0;pointer-events:none;transition-delay:0s}
+
+/* ===== Mobile responsiveness ===== */
+html{overflow-x:hidden}
+input,textarea{width:100%;max-width:100%;font-size:16px}
+#trip .pill{max-width:90vw}
+@media(max-width:860px){
+html.pg #home{align-content:start}
+#home{padding-top:88px}
+}
+@media(max-width:600px){
+#bar .in{gap:6px;padding:10px 12px;height:60px}
+.logo{font-size:clamp(15px,4.3vw,18px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ib{width:38px;height:38px}
+section{padding:74px 14px}
+html.pg main section{padding:calc(74px + env(safe-area-inset-top,0px)) 14px 104px}
+html.pg #home{padding-top:calc(74px + env(safe-area-inset-top,0px))}
+#home>div:first-child{padding:20px 16px;border-radius:20px}
+h1{font-size:clamp(32px,9.5vw,52px)}
+.pf{width:min(230px,64vw)}
+.chip{font-size:12px;padding:5px 10px}
+#home .row .btn{flex:1 1 calc(50% - 6px);justify-content:center;padding:10px 12px;font-size:14px}
+.about-t{padding:16px}
+form{padding:18px 16px;max-width:100%}
+.wh{left:10px;right:10px}.wh b{font-size:13px;padding:8px 12px}
+.toast{width:min(92vw,380px);text-align:center}
+}
+@media(max-width:420px){
+#home .row .btn{flex:1 1 100%}
+#pager{gap:4px;padding:6px 8px}
+#pager .ib{width:34px;height:34px}
+#dots button{width:22px;height:22px;padding:7px}
+}
 </style>
 </head>
 <body>
@@ -401,7 +434,7 @@ if(!ok){if(firstBad)firstBad.focus();return}
 if(!(ready&&window.emailjs)&&location.protocol==="file:"){fb("Direct sending requires opening this page via http:// or https:// (such as GitHub Pages or localhost). You can still send via your email app:",true);return}
 var nameVal=form.name.value.trim(),emailVal=form.email.value.trim(),subjectVal=form.subject.value.trim(),msgVal=form.message.value.trim();
 sending=true;var b=$("#send");b.disabled=true;b.textContent="Sending…";
-var req=(ready&&window.emailjs)?emailjs.send(EMAILJS.serviceId,EMAILJS.templateId,{from_name:nameVal,from_email:emailVal,subject:subjectVal,message:msgVal}).then(doneSuccess):fetch(FORMSUBMIT_URL,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({name:nameVal,email:emailVal,subject:subjectVal,message:msgVal,_subject:"Portfolio Contact: "+subjectVal,_replyto:emailVal,_template:"table",_captcha:"false"})}).then(function(r){return r.json().catch(function(){return{}}).then(function(d){if(r.ok&&(d.success===true||d.success==="true"||d.success==="success")){doneSuccess();return}if(d.message&&/activat/i.test(d.message)){fb("Almost ready! FormSubmit sent a one-time activation link to "+CONTACT_EMAIL+". Open that email and click “Activate Form” to receive all future messages.",true);return}throw new Error(d.message||"send_failed")})});
+var req=(ready&&window.emailjs)?emailjs.send(EMAILJS.serviceId,EMAILJS.templateId,{from_name:nameVal,from_email:emailVal,subject:subjectVal,message:msgVal}).then(doneSuccess):fetch(FORMSUBMIT_URL,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({name:nameVal,email:emailVal,subject:subjectVal,message:msgVal,_subject:"Portfolio Contact: "+subjectVal,_replyto:emailVal,_url:location.href,_template:"table",_captcha:"false"})}).then(function(r){return r.json().catch(function(){return{}}).then(function(d){if(r.ok&&(d.success===true||d.success==="true"||d.success==="success")){doneSuccess();return}if(d.message&&/activat/i.test(d.message)){fb("Almost ready! FormSubmit sent a one-time activation link to "+CONTACT_EMAIL+". Open that email and click “Activate Form” to receive all future messages.",true);return}throw new Error(d.message||"send_failed")})});
 req.catch(function(){fb("Message not sent. You can send it from your email app instead.")}).finally(function(){sending=false;b.disabled=false;b.textContent="Send Message"})});
 
 /* Social */
@@ -449,9 +482,10 @@ window.__pgGo=function(id){if(!on)return false;go(ids.indexOf(id));return true};
 $("#mode").onclick=function(){setMode(!on)};$("#pp").onclick=function(){go(idx-1)};$("#pn").onclick=function(){go(idx+1)};$("#eye").onclick=function(){root.classList.toggle("scn");this.setAttribute("aria-pressed",root.classList.contains("scn"))};$("#begin").onclick=function(){if(!on)setMode(true);go(idx===0?1:idx+1)};
 function blocked(){return !!document.querySelector("dialog[open]")||!$("#world").hidden}
 document.addEventListener("keydown",function(e){if(!on||blocked()||/INPUT|TEXTAREA/.test((e.target||{}).tagName))return;if(e.key==="ArrowRight"||e.key==="PageDown")go(idx+1);if(e.key==="ArrowLeft"||e.key==="PageUp")go(idx-1)});
-var tx=0,ty=0;document.addEventListener("touchstart",function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
-document.addEventListener("touchend",function(e){if(!on||blocked())return;var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>70&&Math.abs(dx)>2*Math.abs(dy))go(dx<0?idx+1:idx-1)},{passive:true});
+var tx=0,ty=0,tskip=false;document.addEventListener("touchstart",function(e){tskip=/INPUT|TEXTAREA|BUTTON|A/.test((e.target||{}).tagName);tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+document.addEventListener("touchend",function(e){if(!on||blocked()||tskip)return;var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>70&&Math.abs(dx)>2*Math.abs(dy))go(dx<0?idx+1:idx-1)},{passive:true});
 addEventListener("wheel",function(e){if(!on||blocked()||cool)return;var s=secs[idx],end=s.scrollTop+s.clientHeight>=s.scrollHeight-4;if(e.deltaY>30&&end){cool=true;go(idx+1);setTimeout(function(){cool=false},1200)}else if(e.deltaY<-30&&s.scrollTop<=0){cool=true;go(idx-1);setTimeout(function(){cool=false},1200)}},{passive:true});
+var h=location.hash.slice(1),hi=ids.indexOf(h);if(hi>=0)idx=hi;
 var m=null;try{m=localStorage.getItem("mode3")}catch(e){}
 setMode(m!=="scroll")})();
 
